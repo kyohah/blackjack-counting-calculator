@@ -1,0 +1,30 @@
+[package]
+name = "blackjack-evaluator"
+version = "0.1.0"
+edition = "2024"
+authors = ["kyohah"]
+description = "Pure data types for blackjack — Card, Deck, Hand, HandState, HandScore. Foundation crate for `blackjack-solver`."
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/kyohah/blackjack-counting-calculator"
+homepage = "https://evsolver.app"
+documentation = "https://docs.rs/blackjack-evaluator"
+readme = "../../README.md"
+keywords = ["blackjack", "card-game", "casino", "card-counting", "ev"]
+categories = ["games", "mathematics", "data-structures"]
+rust-version = "1.94"
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+strum = { version = "0.28.0", features = ["derive"] }
+thiserror = "2.0.18"
+# SIMD (safe portable): parallelizes per-rank byte arithmetic such as
+# Deck::Sub<&Deck> via u8x16. blackjack-solver also depends on this
+# (workspace lint `unsafe_code = "forbid"` is preserved).
+wide = "0.7"
+
+[dev-dependencies]
+rstest = "0.24"
+proptest = { version = "1.5", default-features = false, features = ["std"] }

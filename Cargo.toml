@@ -1,0 +1,22 @@
+[workspace]
+members = ["crates/blackjack-evaluator", "crates/blackjack-solver"]
+resolver = "2"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+pedantic = { level = "warn", priority = -1 }
+
+[profile.test]
+opt-level = 3
+
+[profile.bench]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

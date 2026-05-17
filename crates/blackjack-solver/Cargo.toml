@@ -1,0 +1,30 @@
+[package]
+name = "blackjack-solver"
+version = "0.3.0"
+edition = "2024"
+authors = ["kyohah"]
+description = "Blackjack EV computation API + naive rational reference implementation. EvSolver trait + Rule / Variant types + exact-rational EvResult. Bring your own performance-oriented impl via the trait."
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/kyohah/blackjack-counting-calculator"
+homepage = "https://evsolver.app"
+documentation = "https://docs.rs/blackjack-solver"
+readme = "../../README.md"
+keywords = ["blackjack", "card-counting", "expected-value", "casino", "game-theory"]
+categories = ["games", "mathematics"]
+rust-version = "1.94"
+
+[lints]
+workspace = true
+
+[dependencies]
+blackjack-evaluator = { path = "../blackjack-evaluator" }
+thiserror = "2"
+serde = { version = "1.0", features = ["derive"] }
+# Rational arithmetic is the only numeric type in the public crate; f64 and
+# external solvers may use feature-gated f64 paths internally for speed.
+num = { version = "0.4.3", features = ["serde"] }
+num-rational = { version = "0.4.0", features = ["serde"] }
+
+[dev-dependencies]
+rstest = "0.24"
+proptest = { version = "1.5", default-features = false, features = ["std"] }
