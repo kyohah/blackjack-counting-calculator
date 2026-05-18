@@ -43,7 +43,7 @@ please obtain their permission before submitting.
 
 - Filling in `NaiveSolver` methods that currently `unimplemented!()` —
   `ev_stand` (dealer distribution), `ev_hit` (subtree recursion),
-  `pre_round_ev` (full enumeration). See module docs in
+  `round_ev` (full enumeration). See module docs in
   `crates/blackjack-solver/src/reference.rs`.
 - More rule presets (Spanish 21, Switch, …) on the `Rule` builder.
 - Additional `proptest` invariants on `Rule` / `GameState`.

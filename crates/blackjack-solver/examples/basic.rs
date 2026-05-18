@@ -5,7 +5,7 @@
 //!
 //! Run with:
 //! ```bash
-//! cargo run --example basic -p blackjack-solver
+//! cargo run --example basic -p blackjack-solver --release
 //! ```
 
 use blackjack_evaluator::{Card, Deck, HandState, TenRank};
@@ -39,24 +39,23 @@ fn main() {
     //    speed write your own `impl EvSolver`.
     let solver = NaiveSolver;
 
-    println!("=== 16 vs T ===");
+    println!("=== 16 vs T (8-deck S17, late surrender available) ===");
 
-    match solver.ev_surrender(&state) {
-        Some(ev) => println!("Surrender EV: {ev}  (=  -0.5)"),
-        None => println!("Surrender not available under this rule"),
+    let stand = solver.ev_stand(&state).expect("ev_stand");
+    let hit = solver.ev_hit(&state).expect("ev_hit");
+    let surrender = solver.ev_surrender(&state).expect("surrender available");
+    let best = solver.ev(&state).expect("ev");
+
+    println!("Stand EV:     {stand}");
+    println!("Hit   EV:     {hit}");
+    println!("Surrender EV: {surrender}");
+    println!("---");
+    println!("Best action EV: {best}");
+
+    if let Some(d) = solver.ev_double(&state).expect("ev_double") {
+        println!("(double available at {d})");
     }
-
-    match solver.ev_double(&state).expect("ev_double") {
-        Some(ev) => println!("Double EV:    {ev}"),
-        None => println!("Double:       unavailable (3+ cards / DAS off / etc.)"),
+    if let Some(s) = solver.ev_split(&state).expect("ev_split") {
+        println!("(split available at {s})");
     }
-
-    match solver.ev_split(&state).expect("ev_split") {
-        Some(ev) => println!("Split EV:     {ev}"),
-        None => println!("Split:        unavailable (not a pair / resplit cap)"),
-    }
-
-    println!();
-    println!("Note: ev_stand / ev_hit / ev / pre_round_ev are unimplemented");
-    println!("in NaiveSolver. Plug in your own impl for the full play tree.");
 }

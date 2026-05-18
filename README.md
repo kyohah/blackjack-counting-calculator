@@ -33,10 +33,14 @@ A type-safe, exact-arithmetic blackjack analysis kit:
   (`Rule::vegas_strip_s17()`, `Rule::macau_standard()`,
   `Rule::evolution_free_bet()`, `Rule::evolution_lightning_with_multiplier(N)`,
   …) plus a custom `RuleBuilder`.
-- **`NaiveSolver`** — bundled reference implementation. Covers surrender
-  + Option availability semantics; heavier methods are
-  `unimplemented!()` and document where the math goes. Write your own
-  solver via `impl EvSolver` for full coverage.
+- **`NaiveSolver`** — bundled reference implementation. All trait methods
+  are implemented for the `Standard` variant via exact rational
+  arithmetic: dealer distribution with peek conditioning, recursive hit
+  subtree, double, split (naive independent sub-hand model), surrender,
+  and `round_ev` enumeration. Correct but slow (multi-deck `round_ev`
+  takes minutes); write your own `impl EvSolver` for production speed
+  and variant-specific rules (Free Bet, Lightning, Power, Always 6,
+  Infinite).
 
 ## What this project is NOT
 
@@ -86,17 +90,35 @@ let state = GameState {
 };
 
 let solver = NaiveSolver;
-match solver.ev_surrender(&state) {
-    Some(ev) => println!("Surrender EV: {ev}"),  // -1/2
-    None => println!("Surrender not available"),
-}
+let stand = solver.ev_stand(&state).unwrap();
+let hit   = solver.ev_hit(&state).unwrap();
+let best  = solver.ev(&state).unwrap();  // max over stand/hit/double/split/surrender
+println!("stand: {stand}, hit: {hit}, best: {best}");
 ```
 
 Run the bundled example:
 
 ```bash
-cargo run --example basic
+cargo run --example basic --release
 ```
+
+For a whole-round expectation (one number per rule, integrating over all
+initial deals):
+
+```rust
+use blackjack_solver::{RoundEvSolver, NaiveSolver, Rule};
+use blackjack_evaluator::Deck;
+
+let rule = Rule::single_deck_standard();
+let deck = Deck::new(1);
+let house_edge = NaiveSolver.round_ev(&rule, &deck).unwrap();
+println!("{house_edge}");  // rational, e.g. -127/52000
+```
+
+> **Performance note**: `NaiveSolver` is rational-arithmetic correct but
+> slow. An 8-deck `round_ev` takes minutes; use a custom `impl EvSolver`
+> with composition-dependent caching for production. The naive impl
+> exists for correctness validation and small-deck scenarios.
 
 ## Built-in rule presets
 

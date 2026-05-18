@@ -3,7 +3,7 @@
 
 //! blackjack-solver — public API surface for blackjack EV computation.
 //!
-//! This crate defines the [`EvSolver`] / [`PreRoundEvSolver`] traits and the
+//! This crate defines the [`EvSolver`] / [`RoundEvSolver`] traits and the
 //! shared [`EvResult`] type (exact rational arithmetic). A minimal
 //! [`reference::NaiveSolver`] implementation is bundled so the crate is
 //! usable standalone for small cases.
@@ -14,13 +14,13 @@
 //!
 //! # Module layout
 //!
-//! - [`traits`]: `EvSolver`, `PreRoundEvSolver`, `GameState`
+//! - [`traits`]: `EvSolver`, `RoundEvSolver`, `GameState`
 //! - [`reference`][mod@reference]: `NaiveSolver` — rational-only reference implementation
 //! - [`models`]: `Rule`, `Variant`, `DealPattern`, `DealerTotalProb`
 //! - [`error`]: the [`BjcError`] type
+//! - [`mem`]: RSS measurement helper (debug)
 //!
 //! [`BjcError`]: error::BjcError
-//! - [`mem`]: RSS measurement helper (debug)
 
 // Doc text occasionally contains symbols that trigger clippy::doc_markdown
 // false positives; allow at crate level.
@@ -58,7 +58,7 @@ pub use models::{
 
 // ── Re-exports: trait API + reference impl ──
 pub use reference::NaiveSolver;
-pub use traits::{EvSolver, GameState, PreRoundEvSolver};
+pub use traits::{EvSolver, GameState, RoundEvSolver};
 
 // ── EvResult — always rational (no feature gate; f64 paths can live inside an external EvSolver impl) ──
 

@@ -100,17 +100,17 @@ pub trait EvSolver {
     fn ev_surrender(&self, state: &GameState) -> Option<EvResult>;
 }
 
-/// Pre-round (no cards dealt yet) EV: expectation over all initial dealings
-/// for a given rule + deck composition. This is the figure used to publish
-/// RTP / house edge per rule variant.
-pub trait PreRoundEvSolver {
-    /// Expected value of the next round before any card is dealt. Includes
-    /// the dealer-pattern distribution + optimal player decisions across
-    /// every possible (player hand, dealer up-card) pair.
+/// Round-level EV (no cards dealt yet): expectation over all initial
+/// dealings for a given rule + deck composition. This is the figure used
+/// to publish RTP / house edge per rule variant.
+pub trait RoundEvSolver {
+    /// Expected value of one round before any card is dealt. Integrates
+    /// the dealer-pattern distribution with optimal player decisions
+    /// across every possible (player hand, dealer up-card) pair.
     ///
     /// # Errors
     ///
     /// Returns [`BjcError`] when the implementation cannot evaluate the
     /// rule / deck combination.
-    fn pre_round_ev(&self, rule: &Rule, deck: &Deck) -> Result<EvResult, BjcError>;
+    fn round_ev(&self, rule: &Rule, deck: &Deck) -> Result<EvResult, BjcError>;
 }

@@ -12,7 +12,7 @@ Initial public release.
 
 ### blackjack-solver 0.3.0
 
-- `EvSolver` + `PreRoundEvSolver` traits — pluggable EV computation
+- `EvSolver` + `RoundEvSolver` traits — pluggable EV computation
 - `GameState` owned-data input type
 - `EvResult = Ratio<BigInt>` exact rational arithmetic
 - `NaiveSolver` reference impl (surrender + Option availability)
